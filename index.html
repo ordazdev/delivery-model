@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beach Bros - Premium Beach Equipment Delivery & Rental | Orange County</title>
+    
+    <!-- Google Fonts from existing brand -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700,600,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =============================================
+           CSS VARIABLES - Beach Bros Brand Colors
+           ============================================= */
+        :root {
+            /* Beach Bros Brand Colors */
+            --color-primary-teal: #05acad;      /* Main brand color */
+            --color-yellow: #fee075;             /* Yellow accent */
+            --color-yellow-light: #ffe9a6;      /* Light yellow */
+            --color-red: #f61b23;                /* Red accent */
+            --color-red-dark: #c9141b;           /* Dark red */
+            --color-dark: #2c3e50;               /* Dark text */
+            --color-white: #ffffff;              /* White */
+            --color-gray: #6b7280;               /* Gray text */
+            --color-light-gray: #f9fafb;         /* Light backgrounds */
+            --color-border: #e5e7eb;             /* Borders */
+            --color-success: #10b981;            /* Success green */
+            
+            /* Shadows */
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.07);
+            --shadow-md: 0 10px 20px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.15);
+            --shadow-yellow: 0 10px 30px rgba(254,224,117,0.3);
+            --shadow-red: 0 10px 30px rgba(246,27,35,0.2);
+            
+            /* Layout */
+            --radius: 12px;
+            --radius-lg: 20px;
+            --radius-round: 50px;
+            --container-width: 1200px;
+            --gutter: 20px;
+        }
+        
+        /* =============================================
+           RESET & BASE
+           ============================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Open Sans", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--color-primary-teal);
+            background: var(--color-white);
+            overflow-x: hidden;
+        }
+        
+        /* =============================================
+           TYPOGRAPHY
+           ============================================= */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: "Montserrat", Arial, sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            color: var(--color-primary-teal);
+            line-height: 1.2;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            color: var(--color-red);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: var(--color-red);
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            color: var(--color-dark);
+        }
+        
+        /* =============================================
+           ANIMATIONS
+           ============================================= */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        
+        /* =============================================
+           UTILITY CLASSES
+           ============================================= */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 var(--gutter);
+        }
+        
+        .text-center { text-align: center; }
+        .text-primary { color: var(--color-primary-teal); }
+        .text-yellow { color: var(--color-yellow); }
+        .text-red { color: var(--color-red); }
+        .text-success { color: var(--color-success); }
+        .text-muted { color: var(--color-gray); }
+        
+        /* =============================================
+           TOP ANNOUNCEMENT BAR
+           ============================================= */
+        .announcement-bar {
+            background: var(--color-yellow);
+            color: var(--color-dark);
+            padding: 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            animation: bounce 2s infinite;
+        }
+        
+        .announcement-bar .badge {
+            background: var(--color-success);
+            color: var(--color-white);
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-left: 10px;
+        }
+        
+        /* =============================================
+           NAVIGATION
+           ============================================= */
+        header {
+            background: var(--color-white);
+            border-bottom: 3px solid var(--color-yellow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+        }
+        
+        .nav-brand {
+            font-family: "Montserrat", Arial, sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--color-primary-teal);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-brand:hover {
+            transform: scale(1.05);
+            color: var(--color-red);
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-link {
+            font-family: "Montserrat", Arial, sans-serif;
+            font-weight: 500;
+            color: var(--color-primary-teal);
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-round);
+        }
+        
+        .nav-link:hover {
+            background: var(--color-yellow);
+            color: var(--color-red);
+        }
+        
+        .nav-link.active {
+            background: var(--color-yellow);
+            color: var(--color-red);
+        }
+        
+        /* =============================================
+           BUTTONS
+           ============================================= */
+        .btn {
+            font-family: "Montserrat", Arial, sans-serif;
+            font-weight: 600;
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: var(--radius-round);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: var(--color-yellow);
+            color: var(--color-dark);
+            box-shadow: var(--shadow-yellow);
+        }
+        
+        .btn-primary:hover {
+            background: var(--color-yellow-light);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary {
+            background: var(--color-red);
+            color: var(--color-white);
+            box-shadow: var(--shadow-red);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--color-red-dark);
+            transform: translateY(-3px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--color-primary-teal);
+            color: var(--color-primary-teal);
+        }
+        
+        .btn-outline:hover {
+            background: var(--color-primary-teal);
+            color: var(--color-white);
+        }
+        
+        .btn-full {
+            width: 100%;
+        }
+        
+        /* =============================================
+           HERO SECTION
+           ============================================= */
+        .hero {
+            background: linear-gradient(135deg, rgba(254,224,117,0.2) 0%, rgba(5,172,173,0.1) 100%);
+            padding: 4rem 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: "🏖️";
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            right: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: wave 3s infinite;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-text {
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero h1 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--color-dark);
+            margin-bottom: 2rem;
+            background: var(--color-yellow);
+            padding: 1rem;
+            border-radius: var(--radius);
+            display: inline-block;
+        }
+        
+        /* =============================================
+           TRUST BADGES
+           ============================================= */
+        .trust-badges {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .trust-badge {
+            background: var(--color-white);
+            border: 2px solid var(--color-yellow);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-round);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--color-dark);
+            box-shadow: var(--shadow-sm);
+            animation: bounce 3s infinite;
+        }
+        
+        .trust-badge:nth-child(2) { animation-delay: 0.2s; }
+        .trust-badge:nth-child(3) { animation-delay: 0.4s; }
+        .trust-badge:nth-child(4) { animation-delay: 0.6s; }
+        
+        .trust-badge-icon {
+            color: var(--color-success);
+            font-size: 1.2rem;
+        }
+        
+        /* =============================================
+           BOOKING FORM
+           ============================================= */
+        .booking-widget {
+            background: var(--color-white);
+            border: 3px solid var(--color-yellow);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        .booking-widget h3 {
+            color: var(--color-red);
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-primary-teal);
+        }
+        
+        input, select, textarea {
+            padding: 0.75rem;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--color-primary-teal);
+            background: var(--color-light-gray);
+        }
+        
+        /* =============================================
+           SERVICE CARDS
+           ============================================= */
+        .services-section {
+            padding: 4rem 0;
+            background: var(--color-light-gray);
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .service-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-yellow);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .service-number {
+            width: 60px;
+            height: 60px;
+            background: var(--color-yellow);
+            color: var(--color-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+            box-shadow: var(--shadow-yellow);
+        }
+        
+        /* =============================================
+           HOW IT WORKS
+           ============================================= */
+        .steps-section {
+            padding: 4rem 0;
+            background: var(--color-white);
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+        }
+        
+        .steps-grid::before {
+            content: "";
+            position: absolute;
+            top: 30px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 3px;
+            background: var(--color-yellow);
+            z-index: 0;
+        }
+        
+        .step-card {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--color-primary-teal);
+            color: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+            border: 3px solid var(--color-white);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* =============================================
+           PACKAGES
+           ============================================= */
+        .packages-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(254,224,117,0.1) 0%, transparent 100%);
+        }
+        
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .package-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            border: 2px solid var(--color-border);
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--color-yellow);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .package-header {
+            background: linear-gradient(135deg, var(--color-primary-teal) 0%, var(--color-yellow) 100%);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .package-header h3 {
+            color: var(--color-white);
+            margin-bottom: 0;
+        }
+        
+        .package-content {
+            padding: 1.5rem;
+        }
+        
+        .package-content ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .package-content li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--color-border);
+            color: var(--color-dark);
+        }
+        
+        .package-content li:last-child {
+            border-bottom: none;
+        }
+        
+        .package-price {
+            font-size: 2rem;
+            color: var(--color-red);
+            font-weight: bold;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .package-note {
+            font-size: 0.9rem;
+            color: var(--color-gray);
+            text-align: center;
+            font-style: italic;
+        }
+        
+        /* =============================================
+           PARTNERS
+           ============================================= */
+        .partners-section {
+            padding: 4rem 0;
+            background: var(--color-white);
+            border-top: 3px solid var(--color-yellow);
+        }
+        
+        .partner-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .partner-card {
+            background: var(--color-light-gray);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 2px solid var(--color-border);
+        }
+        
+        .partner-card h3 {
+            color: var(--color-primary-teal);
+            margin-bottom: 1rem;
+        }
+        
+        .partner-benefits {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .partner-benefits li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--color-dark);
+        }
+        
+        .partner-benefits li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--color-success);
+            font-weight: bold;
+        }
+        
+        /* =============================================
+           LEGAL/DISCLAIMER
+           ============================================= */
+        .disclaimer-section {
+            background: var(--color-light-gray);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .disclaimer-section p {
+            font-size: 0.95rem;
+            color: var(--color-gray);
+            margin-bottom: 0.5rem;
+        }
+        
+        .disclaimer-section strong {
+            color: var(--color-dark);
+        }
+        
+        /* =============================================
+           FOOTER
+           ============================================= */
+        footer {
+            background: linear-gradient(135deg, var(--color-primary-teal) 0%, var(--color-dark) 100%);
+            color: var(--color-white);
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            color: var(--color-yellow);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: var(--color-yellow);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 1rem;
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        /* =============================================
+           MODAL
+           ============================================= */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(5,172,173,0.9);
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+        
+        .modal.open {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+            border: 3px solid var(--color-yellow);
+        }
+        
+        /* =============================================
+           RESPONSIVE
+           ============================================= */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+            
+            .nav-menu { display: none; }
+            
+            .hero-content,
+            .service-grid,
+            .steps-grid,
+            .package-grid,
+            .partner-grid,
+            .footer-content,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps-grid::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- =============================================
+         TOP ANNOUNCEMENT BAR
+         ============================================= -->
+    <div class="announcement-bar">
+        🚚 FREE DELIVERY to Hotels & Vacation Rentals! 
+        <span class="badge">100% LEGAL</span>
+    </div>
+    
+    <!-- =============================================
+         NAVIGATION
+         ============================================= -->
+    <header>
+        <nav class="container">
+            <a href="#" class="nav-brand">Beach Bros</a>
+            
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#how" class="nav-link">How It Works</a></li>
+                <li><a href="#packages" class="nav-link">Packages</a></li>
+                <li><a href="#partners" class="nav-link">Partners</a></li>
+                <li><a href="#delivery" class="nav-link">Delivery Areas</a></li>
+            </ul>
+            
+            <button class="btn btn-primary" onclick="scrollToBooking()">Book Delivery</button>
+        </nav>
+    </header>
+    
+    <!-- =============================================
+         MAIN CONTENT
+         ============================================= -->
+    <main>
+        <!-- HERO SECTION -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Beach Equipment Delivery & Rental</h1>
+                        <p class="subtitle">Convenient pickup at your hotel or vacation rental!</p>
+                        
+                        <div class="trust-badges">
+                            <div class="trust-badge">
+                                <span class="trust-badge-icon">✓</span>
+                                Licensed Business
+                            </div>
+                            <div class="trust-badge">
+                                <span class="trust-badge-icon">✓</span>
+                                $1M+ Insurance
+                            </div>
+                            <div class="trust-badge">
+                                <span class="trust-badge-icon">✓</span>
+                                CA Seller's Permit
+                            </div>
+                            <div class="trust-badge">
+                                <span class="trust-badge-icon">✓</span>
+                                5-Star Reviews
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                            <button class="btn btn-primary" onclick="scrollToBooking()">
+                                Book Delivery Now
+                            </button>
+                            <button class="btn btn-outline" onclick="scrollToHow()">
+                                How It Works
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- BOOKING FORM -->
+                    <div class="booking-widget" id="booking">
+                        <h3>🏖️ Request Delivery</h3>
+                        
+                        <form id="deliveryForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Delivery Location</label>
+                                    <select name="deliveryType" required onchange="updateDeliveryOptions()">
+                                        <option value="">Select type...</option>
+                                        <option value="hotel">Hotel/Resort</option>
+                                        <option value="airbnb">Vacation Rental/Airbnb</option>
+                                        <option value="parking">Beach Parking Lot</option>
+                                        <option value="access">Beach Access Point</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Beach Area</label>
+                                    <select name="beach" required>
+                                        <option value="">Select beach...</option>
+                                        <option value="newport">Newport Beach</option>
+                                        <option value="huntington">Huntington Beach</option>
+                                        <option value="laguna">Laguna Beach</option>
+                                        <option value="dana">Dana Point/Doheny</option>
+                                        <option value="san-clemente">San Clemente</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Delivery Date</label>
+                                    <input type="date" name="date" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Delivery Window</label>
+                                    <select name="time" required>
+                                        <option value="">Select time...</option>
+                                        <option value="8-10">8:00 AM - 10:00 AM</option>
+                                        <option value="10-12">10:00 AM - 12:00 PM</option>
+                                        <option value="12-2">12:00 PM - 2:00 PM</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Group Size</label>
+                                    <select name="groupSize" required onchange="checkGroupSize()">
+                                        <option value="">Select size...</option>
+                                        <option value="2">2 People (Couple)</option>
+                                        <option value="4">3-4 People (Small Family)</option>
+                                        <option value="6">5-6 People (Family)</option>
+                                        <option value="8">7-8 People (Small Group)</option>
+                                        <option value="10+">10+ People (Large Group)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" name="phone" placeholder="(949) 555-0123" required>
+                                </div>
+                                
+                                <div class="form-group full-width">
+                                    <label>Special Requests (Optional)</label>
+                                    <input type="text" name="requests" placeholder="Early delivery, specific hotel, etc.">
+                                </div>
+                            </div>
+                            
+                            <div id="groupWarning" class="disclaimer-section" style="display:none;">
+                                <p><strong>Large Group Notice:</strong> Groups of 10+ may need event coordination. 
+                                We can help guide you through the process for an additional consulting fee.</p>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-secondary btn-full">
+                                Submit Delivery Request →
+                            </button>
+                            
+                            <p class="text-center text-muted" style="margin-top: 1rem; font-size: 0.9rem;">
+                                Equipment delivered to accessible pickup locations. 
+                                Customers responsible for beach placement per local regulations.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- HOW IT WORKS SECTION -->
+        <section id="how" class="steps-section">
+            <div class="container">
+                <h2>How Our Delivery Service Works</h2>
+                <p class="text-center text-muted">Simple, Legal, Convenient Beach Equipment Rental</p>
+                
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-icon">1</div>
+                        <h3>Book Online</h3>
+                        <p>Select your equipment package and delivery location</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-icon">2</div>
+                        <h3>We Deliver</h3>
+                        <p>Pick up at your hotel, rental, or parking area</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-icon">3</div>
+                        <h3>Enjoy Beach</h3>
+                        <p>Take equipment to your favorite spot</p>
+                    </div>
+                    
+                    <div class="step-card">
+                        <div class="step-icon">4</div>
+                        <h3>Easy Return</h3>
+                        <p>Return to pickup location or schedule pickup</p>
+                    </div>
+                </div>
+                
+                <div class="disclaimer-section" style="margin-top: 3rem;">
+                    <p><strong>Why We're Different:</strong> We operate as a delivery and rental service, not a beach vendor. 
+                    This means no permits required for us, lower costs for you, and 100% legal operation!</p>
+                    <p><strong>You Handle:</strong> Taking equipment from pickup point to beach (it's easy with our wheeled carts!)</p>
+                    <p><strong>We Handle:</strong> Everything else - delivery, setup prep, cleaning, and storage.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- PACKAGES SECTION -->
+        <section id="packages" class="packages-section">
+            <div class="container">
+                <h2>Beach Equipment Packages</h2>
+                <p class="text-center text-muted">All equipment delivered ready-to-use</p>
+                
+                <div class="package-grid">
+                    <!-- Couple Package -->
+                    <div class="package-card">
+                        <div class="package-header">
+                            <h3>Couples Escape</h3>
+                        </div>
+                        <div class="package-content">
+                            <ul>
+                                <li>2 Premium Beach Chairs</li>
+                                <li>1 Wind-Resistant Umbrella</li>
+                                <li>1 Cooler (ice available)</li>
+                                <li>2 Beach Towels</li>
+                                <li>Wheeled Cart for Transport</li>
+                            </ul>
+                            <div class="package-price">$49/day</div>
+                            <p class="package-note">Perfect for romantic beach days</p>
+                            <button class="btn btn-primary btn-full">Select Package</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Family Package -->
+                    <div class="package-card">
+                        <div class="package-header">
+                            <h3>Family Fun Pack</h3>
+                        </div>
+                        <div class="package-content">
+                            <ul>
+                                <li>4 Beach Chairs</li>
+                                <li>2 Umbrellas</li>
+                                <li>1 Large Cooler</li>
+                                <li>Beach Toys & Games</li>
+                                <li>4 Boogie Boards</li>
+                                <li>XL Wheeled Cart</li>
+                            </ul>
+                            <div class="package-price">$99/day</div>
+                            <p class="package-note">Everything for family beach fun</p>
+                            <button class="btn btn-primary btn-full">Select Package</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Small Group Package -->
+                    <div class="package-card">
+                        <div class="package-header">
+                            <h3>Small Group</h3>
+                        </div>
+                        <div class="package-content">
+                            <ul>
+                                <li>6-8 Beach Chairs</li>
+                                <li>2 Pop-up Canopies</li>
+                                <li>2 Large Coolers</li>
+                                <li>Beach Games Set</li>
+                                <li>Bluetooth Speaker</li>
+                                <li>2 Transport Carts</li>
+                            </ul>
+                            <div class="package-price">$179/day</div>
+                            <p class="package-note">Ideal for 6-8 people</p>
+                            <button class="btn btn-primary btn-full">Select Package</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center" style="margin-top: 2rem;">
+                    <p class="text-red" style="font-size: 1.1rem;">
+                        <strong>Groups 10+?</strong> We offer custom quotes with permit consultation service
+                    </p>
+                    <button class="btn btn-secondary">Get Custom Quote →</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- PARTNERS SECTION -->
+        <section id="partners" class="partners-section">
+            <div class="container">
+                <h2>Partnership Opportunities</h2>
+                <p class="text-center text-muted">Join our network of happy partners</p>
+                
+                <div class="partner-grid">
+                    <div class="partner-card">
+                        <h3>Hotels & Resorts</h3>
+                        <p>Offer beach equipment as a guest amenity</p>
+                        <ul class="partner-benefits">
+                            <li>Volume discounts available</li>
+                            <li>White-label delivery service</li>
+                            <li>Guest satisfaction guaranteed</li>
+                            <li>No storage needed at your property</li>
+                            <li>Commission opportunities</li>
+                        </ul>
+                        <button class="btn btn-outline">Become a Partner</button>
+                    </div>
+                    
+                    <div class="partner-card">
+                        <h3>Vacation Rental Hosts</h3>
+                        <p>Add value to your Airbnb or VRBO listing</p>
+                        <ul class="partner-benefits">
+                            <li>Increase booking rates</li>
+                            <li>5-star guest reviews</li>
+                            <li>Hassle-free beach amenity</li>
+                            <li>Bulk pricing for multiple properties</li>
+                            <li>Marketing co-op opportunities</li>
+                        </ul>
+                        <button class="btn btn-outline">Join Our Network</button>
+                    </div>
+                </div>
+                
+                <div class="text-center" style="margin-top: 3rem;">
+                    <p style="font-size: 1.2rem; color: var(--color-primary-teal);">
+                        <strong>Wedding & Event Planners:</strong> We work with permitted event companies
+                    </p>
+                    <p class="text-muted">Let us handle equipment while you handle permits</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- DELIVERY AREAS SECTION -->
+        <section id="delivery" class="services-section">
+            <div class="container">
+                <h2>Delivery & Pickup Locations</h2>
+                <p class="text-center text-muted">Convenient locations throughout Orange County</p>
+                
+                <div class="service-grid">
+                    <div class="service-card">
+                        <div class="service-number">🏨</div>
+                        <h3>Hotels & Resorts</h3>
+                        <p>Direct delivery to:</p>
+                        <ul style="text-align: left; list-style: none; padding: 0;">
+                            <li>• Pelican Hill Resort</li>
+                            <li>• Huntington Beach Hotels</li>
+                            <li>• Laguna Beach Resorts</li>
+                            <li>• Dana Point Harbor Hotels</li>
+                        </ul>
+                        <p class="text-success">✓ Concierge Coordination</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-number">🏠</div>
+                        <h3>Vacation Rentals</h3>
+                        <p>Delivery to your:</p>
+                        <ul style="text-align: left; list-style: none; padding: 0;">
+                            <li>• Airbnb</li>
+                            <li>• VRBO</li>
+                            <li>• Beach House</li>
+                            <li>• Condo/Apartment</li>
+                        </ul>
+                        <p class="text-success">✓ Contactless Available</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-number">🅿️</div>
+                        <h3>Parking & Access Points</h3>
+                        <p>Meet us at:</p>
+                        <ul style="text-align: left; list-style: none; padding: 0;">
+                            <li>• Beach parking lots</li>
+                            <li>• Designated access points</li>
+                            <li>• Harbor areas</li>
+                            <li>• Public pickup zones</li>
+                        </ul>
+                        <p class="text-success">✓ Text When Ready</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- =============================================
+         FOOTER
+         ============================================= -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Beach Bros</h4>
+                    <ul>
+                        <li>Licensed & Insured</li>
+                        <li>CA Seller's Permit</li>
+                        <li>$1M+ Liability Coverage</li>
+                        <li>BBB Accredited</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#packages">Equipment Packages</a></li>
+                        <li><a href="#delivery">Delivery Areas</a></li>
+                        <li><a href="#partners">Partnerships</a></li>
+                        <li><a href="#custom">Custom Quotes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#faq">FAQs</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="#cancel">Cancellation Policy</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📞 (949) 555-BROS</li>
+                        <li>📧 hello@beachbros.com</li>
+                        <li>⏰ 7 AM - 8 PM Daily</li>
+                        <li>📍 Orange County, CA</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 Beach Bros Equipment Delivery & Rental | All Rights Reserved</p>
+                <p style="margin-top: 0.5rem;">
+                    Operating legally under CA Business Licenses in Huntington Beach, Newport Beach, and Dana Point
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- =============================================
+         SUCCESS MODAL
+         ============================================= -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <h2 style="color: var(--color-success); text-align: center;">🎉 Booking Confirmed!</h2>
+            <p style="text-align: center; font-size: 1.1rem; margin: 1.5rem 0;">
+                Thank you for choosing Beach Bros!
+            </p>
+            <div style="background: var(--color-light-gray); padding: 1rem; border-radius: var(--radius); margin: 1rem 0;">
+                <p><strong>What happens next:</strong></p>
+                <ol style="margin-left: 1.5rem; color: var(--color-dark);">
+                    <li>You'll receive a confirmation text within 15 minutes</li>
+                    <li>We'll deliver to your selected location</li>
+                    <li>Pick up your equipment during the delivery window</li>
+                    <li>Enjoy your beach day!</li>
+                </ol>
+            </div>
+            <p style="text-align: center; color: var(--color-gray); font-size: 0.9rem;">
+                Remember: You transport equipment to your beach spot - it's easy with our wheeled carts!
+            </p>
+            <button class="btn btn-primary btn-full" onclick="closeModal()">
+                Got it! See you at the beach →
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        /* =============================================
+           JAVASCRIPT FUNCTIONS
+           ============================================= */
+        
+        // Smooth scroll functions
+        function scrollToBooking() {
+            document.getElementById('booking').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'center' 
+            });
+        }
+        
+        function scrollToHow() {
+            document.getElementById('how').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        // Update delivery options based on type
+        function updateDeliveryOptions() {
+            const deliveryType = document.querySelector('select[name="deliveryType"]').value;
+            const specialRequests = document.querySelector('input[name="requests"]');
+            
+            switch(deliveryType) {
+                case 'hotel':
+                    specialRequests.placeholder = 'Hotel name, room number (optional)';
+                    break;
+                case 'airbnb':
+                    specialRequests.placeholder = 'Property address or name';
+                    break;
+                case 'parking':
+                    specialRequests.placeholder = 'Specific parking lot location';
+                    break;
+                case 'access':
+                    specialRequests.placeholder = 'Beach access point name/number';
+                    break;
+                default:
+                    specialRequests.placeholder = 'Early delivery, specific location, etc.';
+            }
+        }
+        
+        // Check group size for warnings
+        function checkGroupSize() {
+            const groupSize = document.querySelector('select[name="groupSize"]').value;
+            const warning = document.getElementById('groupWarning');
+            
+            if (groupSize === '10+') {
+                warning.style.display = 'block';
+                warning.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                warning.style.display = 'none';
+            }
+        }
+        
+        // Modal functions
+        function openModal() {
+            document.getElementById('successModal').classList.add('open');
+        }
+        
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('open');
+        }
+        
+        // Form submission
+        document.getElementById('deliveryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const deliveryType = document.querySelector('select[name="deliveryType"]').value;
+            const beach = document.querySelector('select[name="beach"]').value;
+            const groupSize = document.querySelector('select[name="groupSize"]').value;
+            
+            // Show success modal
+            openModal();
+            
+            // Reset form after short delay
+            setTimeout(() => {
+                this.reset();
+            }, 500);
+        });
+        
+        // Set minimum date to today
+        document.querySelector('input[type="date"]').min = new Date().toISOString().split('T')[0];
+        
+        // Add scroll animation to cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease both';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards
+        document.querySelectorAll('.service-card, .package-card, .step-card').forEach(card => {
+            observer.observe(card);
+        });
+        
+        console.log('🏖️ Beach Bros - Legal Delivery Service Ready!');
+    </script>
+</body>
+</html>
